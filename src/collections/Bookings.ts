@@ -57,7 +57,16 @@ export const Bookings: CollectionConfig = {
       name: 'note',
       type: 'textarea',
     },
-    // Add new booking fields here.
+    // W6: many-to-many relationship linking a booking to the repairs the user asked for.
+    {
+      name: 'repairs',
+      type: 'relationship',
+      relationTo: 'repairs',
+      hasMany: true,
+      admin: {
+        description: 'The repairs requested in this booking.',
+      },
+    },
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
     // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what
