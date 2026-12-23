@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { publicContent } from '../access'
+import { editorsOnlyField, publicContent } from '../access'
 import { price } from './fields'
 
 // The repairs the clinic can do, each with its price.
@@ -20,6 +20,15 @@ export const Repairs: CollectionConfig = {
       name: 'description',
       type: 'textarea',
     },
-    // Add new repair fields here.
+    // W6: reverse side of the many-to-many relation (editors only, because bookings hold personal data).
+    {
+      name: 'bookings',
+      type: 'join',
+      collection: 'bookings',
+      on: 'repairs',
+      access: {
+        read: editorsOnlyField,
+      },
+    },
   ],
 }
