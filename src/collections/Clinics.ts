@@ -45,7 +45,7 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // W5: what users should bring to the clinic.
+    // W5: what users should bring to the clinic (array of text items).
     {
       name: 'whatToBring',
       label: 'What to bring',
