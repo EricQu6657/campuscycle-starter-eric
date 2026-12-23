@@ -20,7 +20,6 @@ export const Repairs: CollectionConfig = {
       name: 'description',
       type: 'textarea',
     },
-    // W6: reverse side of the many-to-many relation (editors only, because bookings hold personal data).
     {
       name: 'bookings',
       type: 'join',

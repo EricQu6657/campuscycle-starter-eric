@@ -57,15 +57,11 @@ export const Bookings: CollectionConfig = {
       name: 'note',
       type: 'textarea',
     },
-    // W6: many-to-many relationship linking a booking to the repairs the user asked for.
     {
       name: 'repairs',
       type: 'relationship',
       relationTo: 'repairs',
       hasMany: true,
-      admin: {
-        description: 'The repairs requested in this booking.',
-      },
     },
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
