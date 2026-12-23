@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 import { editorsOnlyField, publicContent } from '../access'
 import { price } from './fields'
 
+const editorsOnlyRead = { read: editorsOnlyField }
+
 // The repairs the clinic can do, each with its price.
 export const Repairs: CollectionConfig = {
   slug: 'repairs',
@@ -25,9 +27,7 @@ export const Repairs: CollectionConfig = {
       type: 'join',
       collection: 'bookings',
       on: 'repairs',
-      access: {
-        read: editorsOnlyField,
-      },
+      access: editorsOnlyRead,
     },
   ],
 }
