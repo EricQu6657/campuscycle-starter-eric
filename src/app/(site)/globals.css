@@ -39,30 +39,30 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* Colour: refined editorial palette (high contrast, WCAG AA+ compliant) */
+  --color-ink: #0f2042;
+  --color-ink-soft: #435574;
+  --color-canvas: #faf8f4;
+  --color-line: #d6cfc2;
+  --color-link: #0f4c81;
+  --color-focus: #0f4c81;
+  --color-blue-tint: #eef3f8;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #14b8a6;
+  --color-mint-tint: #b8ece5;
+  --color-mint-wash: #edf7f5;
+  --color-purple: #5b4fe9;
+  --color-purple-tint: #d5d0fb;
+  --color-purple-wash: #f4f3fe;
+  --color-coral: #e55b5b;
+  --color-coral-tint: #f8c6c6;
+  --color-coral-wash: #fdf2f2;
+  --color-yellow: #eab308;
+  --color-yellow-tint: #f9e9a8;
+  --color-yellow-wash: #fcf8e8;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-brand: #14b8a6;
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
@@ -140,12 +140,19 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: crisp navy frame, rounded corners and a solid offset with subtle hover polish. */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
   border-radius: var(--radius-frame);
-  background-color: var(--color-canvas);
+  background-color: #ffffff;
   box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.framed:has(> a:hover),
+a.framed:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--offset-size) + 2px) calc(var(--offset-size) + 2px) 0 0 var(--offset-color, var(--color-brand));
 }
 
 /* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
