@@ -45,7 +45,22 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
+    // W5: what users should bring to the clinic.
+    {
+      name: 'whatToBring',
+      label: 'What to bring',
+      type: 'array',
+      admin: {
+        description: 'Items users should bring to the clinic (one per row).',
+      },
+      fields: [
+        {
+          name: 'item',
+          type: 'text',
+          required: true,
+        },
+      ],
+    },
 
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
